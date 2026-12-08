@@ -3,7 +3,7 @@
  * Plugin Name: Simple Text Insert by KWWD
  * Plugin URI:  https://kwwdcoding.github.io/kwwd-simple-text-insert/index.html
  * Description: Insert predefined text snippets and shortcodes into the WordPress editor.
- * Version:     1.2.3
+ * Version:     1.2.4
  * Author:      KWWD
  * License:     GPL3
  * Licence URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -14,39 +14,43 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-define( 'KWWD_STI_VERSION', '1.2.3' );
+define( 'KWWD_STI_VERSION', '1.2.4' );
 
 /**************************************************************
  * UPDATE CHECKER (GITHUB Method)
  *************************************************************/
-// Use the RAW content URL from GitHub
-$githubAssets = 'https://raw.githubusercontent.com/KWWDCoding/kwwd-simple-text-insert/main/assets/';
 
 require_once plugin_dir_path(__FILE__) . 'includes/plugin-update-checker/plugin-update-checker.php';
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 $myUpdateChecker = PucFactory::buildUpdateChecker(
-    'https://github.com/KWWDCoding/kwwd-simple-text-insert/',
-    __FILE__,
-    'kwwd-simple-text-insert'
+	'https://github.com/KWWDCoding/kwwd-simple-text-insert/',
+	__FILE__,
+	'kwwd-simple-series-for-wp'
 );
-// Since you're using GitHub's "Releases" feature to host the ZIPs:
+
+//Set the branch that contains the stable release.
+$myUpdateChecker->setBranch('main');
+
 $myUpdateChecker->getVcsApi()->enableReleaseAssets();
 
 /** PLUGIN ICONS ***/
-$myUpdateChecker->addResultFilter(function($info) use ($githubAssets) {
+$myUpdateChecker->addResultFilter(function($info) {
     if ($info) {
+        $githubAssets = 'https://raw.githubusercontent.com/KWWDCoding/kwwd-simple-text-insert/main/assets/img/';
+
         $info->icons = array(
             '1x'      => $githubAssets . 'icon-128x128.png',
-            '2x'      => $githubAssets . 'icon-256x256.png', // Optional
+            '2x'      => $githubAssets . 'icon-256x256.png',
             'default' => $githubAssets . 'icon-128x128.png',
         );
     }
     return $info;
 });
+
+//Optional: If you're using a private repository, specify the access token like this:
+//$myUpdateChecker->setAuthentication('your-token-here');
 /***************** END PLUGIN UPDATE **************************/
-
-
 
 define( 'KWWD_STI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KWWD_STI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
