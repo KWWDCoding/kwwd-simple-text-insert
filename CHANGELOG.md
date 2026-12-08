@@ -1,5 +1,8 @@
 ## Changelog
 
+### 1.2.5
+- Updated Plugin Update Checker to the latest version (6.0)
+
 ### 1.2.3
 - Moved changelog from README.md to it's own file for consistency and readability
 
