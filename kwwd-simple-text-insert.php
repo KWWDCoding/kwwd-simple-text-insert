@@ -3,7 +3,7 @@
  * Plugin Name: Simple Text Insert by KWWD
  * Plugin URI:  https://kwwdcoding.github.io/kwwd-simple-text-insert/index.html
  * Description: Insert predefined text snippets and shortcodes into the WordPress editor.
- * Version:     1.2.5
+ * Version:     1.2.6
  * Author:      KWWD
  * License:     GPL3
  * Licence URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -14,7 +14,7 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-define( 'KWWD_STI_VERSION', '1.2.5' );
+define( 'KWWD_STI_VERSION', '1.2.6' );
 
 /**************************************************************
  * UPDATE CHECKER (GITHUB Method)
@@ -26,7 +26,7 @@ use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 $myUpdateChecker = PucFactory::buildUpdateChecker(
 	'https://github.com/KWWDCoding/kwwd-simple-text-insert/',
 	__FILE__,
-	'kwwd-simple-series-for-wp'
+	'kwwd-simple-text-insert'
 );
 
 //Set the branch that contains the stable release.
